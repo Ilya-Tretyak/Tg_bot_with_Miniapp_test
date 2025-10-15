@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Каталог товаров</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>Каталог товаров</h1>
+        <div id="catalog">
+            {% for product in products %}
+            <div class="product">
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+                <div class="buttons">
+                    <a href="{{ product.ozon_link }}" target="_blank" class="btn ozon">OZON</a>
+                    <a href="{{ product.wildberries_link }}" target="_blank" class="btn wb">WB</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="/static/script.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        // Разворачиваем Mini App на весь экран
+        tg.expand();
+        if (tg.requestFullscreen) tg.requestFullscreen();
+
+        function resizeApp() {
+            const safe = tg.safeArea || { top: 0, bottom: 0, left: 0, right: 0 };
+            const app = document.getElementById('app');
+
+            // Добавляем паддинги safe area
+            app.style.paddingTop = safe.top + 10 + 'px'; // +10px чтобы заголовок не прилипал к челке
+            app.style.paddingBottom = safe.bottom + 10 + 'px';
+            app.style.paddingLeft = safe.left + 'px';
+            app.style.paddingRight = safe.right + 'px';
+
+            // Контейнер под контент, без лишнего растягивания
+            app.style.width = `calc(100vw - ${safe.left + safe.right}px)`;
+            app.style.height = 'auto';
+        }
+
+        window.addEventListener('load', resizeApp);
+        window.addEventListener('resize', resizeApp);
+        tg.onEvent('safeAreaChanged', resizeApp);
+    </script>
+</body>
+</html>

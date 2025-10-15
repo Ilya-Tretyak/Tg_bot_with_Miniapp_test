@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>Админ-панель</h1>
+        <div id="admin-actions">
+            <a href="/admin/new_product" class="btn admin-btn">➕ Добавить товар</a>
+            <a href="/admin/delete_product" class="btn admin-btn">🗑 Удалить товар</a>
+        </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        tg.expand();
+        if (tg.requestFullscreen) tg.requestFullscreen();
+
+        function resizeApp() {
+            const safe = tg.safeArea || { top: 0, bottom: 0, left: 0, right: 0 };
+            const app = document.getElementById('app');
+
+            app.style.paddingTop = safe.top + 10 + 'px';
+            app.style.paddingBottom = safe.bottom + 10 + 'px';
+            app.style.paddingLeft = safe.left + 'px';
+            app.style.paddingRight = safe.right + 'px';
+
+            app.style.width = `calc(100vw - ${safe.left + safe.right}px)`;
+            app.style.height = 'auto';
+        }
+
+        window.addEventListener('load', resizeApp);
+        window.addEventListener('resize', resizeApp);
+        tg.onEvent('safeAreaChanged', resizeApp);
+    </script>
+</body>
+</html>
